@@ -1,0 +1,62 @@
+import java.util.*;
+
+class ExamRoom {
+
+    private int n;
+    private TreeSet<Integer> seats;
+
+    public ExamRoom(int n) {
+        this.n = n;
+        seats = new TreeSet<>();
+    }
+    
+    public int seat() {
+
+        if (seats.isEmpty()) 
+        {
+            seats.add(0);
+            return 0;
+        }
+
+        int bestSeat = 0;
+        int maxDistance = seats.first();
+
+        Integer prev = null;
+
+        for (int current : seats)
+         {
+
+            if (prev != null) 
+            {
+
+                int candidate = prev + (current - prev) / 2;
+                int distance = candidate - prev;
+
+                if (distance > maxDistance) 
+                {
+                    maxDistance = distance;
+                    bestSeat = candidate;
+                }
+            }
+
+            prev = current;
+        }
+
+        int last = seats.last();
+        int distanceFromEnd = n - 1 - last;
+
+        if (distanceFromEnd > maxDistance) 
+        {
+            bestSeat = n - 1;
+        }
+
+        seats.add(bestSeat);
+
+        return bestSeat;
+    }
+    
+    public void leave(int p)
+    {
+        seats.remove(p);
+    }
+}
